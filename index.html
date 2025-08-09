@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RilwanGemstone - Premium Gem Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gem"></i>
+                <span>Rilwan-Gemstone</span>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" placeholder="Search for gems..." id="searchInput">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="nav-btn" id="messagesBtn">
+                    <i class="fas fa-envelope"></i>
+                    <span class="badge" id="messageBadge">3</span>
+                </button>
+                <button class="nav-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartBadge">2</span>
+                </button>
+                <button class="nav-btn" id="userBtn">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="nav-btn mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-item" data-section="home">Home</div>
+            <div class="mobile-menu-item" data-section="gems">Browse Gems</div>
+            <div class="mobile-menu-item" data-section="profile">Profile</div>
+            <div class="mobile-menu-item" data-section="orders">Orders</div>
+            <div class="mobile-menu-item" data-section="seller">Sell</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Discover Rare & Beautiful Gems</h1>
+                    <p class="hero-subtitle">Premium marketplace for authentic gemstones from verified sellers worldwide</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" data-section="gems">Browse Collection</button>
+                        <button class="btn btn-secondary" data-section="seller">Start Selling</button>
+                    </div>
+                </div>
+                <video autoplay loop muted playsinline style="width: 100%; max-width: 800px; height: auto;">
+  <source src="assests2/video.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+            </div>
+
+            <!-- Featured Categories -->
+            <div class="featured-categories">
+                <h2 class="section-title">Featured Categories</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="diamond">
+                        <img src="assests2/image1.png" alt="Diamonds">
+                        <h3>Diamonds</h3>
+                        <span>245+ gems</span>
+                    </div>
+                    <div class="category-card" data-category="emerald">
+                        <img src="assests2/image2.png" alt="Emeralds">
+                        <h3>Emeralds</h3>
+                        <span>132+ gems</span>
+                    </div>
+                    <div class="category-card" data-category="ruby">
+                        <img src="assests2/image3.png" alt="Rubies">
+                        <h3>Rubies</h3>
+                        <span>98+ gems</span>
+                    </div>
+                    <div class="category-card" data-category="sapphire">
+                        <img src="assests2/image4.png" alt="Sapphires">
+                        <h3>Sapphires</h3>
+                        <span>156+ gems</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Products -->
+            <div class="featured-products">
+                <h2 class="section-title">Featured Gems</h2>
+                <div class="products-grid" id="featuredProducts"></div>
+            </div>
+        </section>
+
+        <!-- Gems Listing Section -->
+        <section id="gems" class="section">
+            <div class="gems-header">
+                <h2 class="section-title">Premium Gem Collection</h2>
+                <div class="gems-filters">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="diamond">Diamonds</option>
+                        <option value="emerald">Emeralds</option>
+                        <option value="ruby">Rubies</option>
+                        <option value="sapphire">Sapphires</option>
+                    </select>
+                    <select id="priceFilter">
+                        <option value="">All Prices</option>
+                        <option value="0-1000">$0 - $1,000</option>
+                        <option value="1000-5000">$1,000 - $5,000</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000+">$10,000+</option>
+                    </select>
+                    <select id="sortFilter">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest First</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="gemsGrid"></div>
+            <div class="load-more-container">
+                <button class="btn btn-secondary" id="loadMoreBtn">Load More Gems</button>
+            </div>
+        </section>
+
+        <!-- User Profile Section -->
+        <section id="profile" class="section">
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <img src="assests2/image5.png" alt="User Avatar" id="profileAvatar">
+                            <button class="avatar-edit-btn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <h3 id="profileName">Mohamed Rilwan</h3>
+                        <p id="profileEmail">rilwanmohamed@email.com</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-value">24</span>
+                                <span class="stat-label">Orders</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">4.8</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">5</span>
+                                <span class="stat-label">Reviews</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <nav class="profile-nav">
+                        <button class="profile-nav-item active" data-tab="personal">
+                            <i class="fas fa-user"></i>
+                            Personal Info
+                        </button>
+                        <button class="profile-nav-item" data-tab="addresses">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Addresses
+                        </button>
+                        <button class="profile-nav-item" data-tab="payment">
+                            <i class="fas fa-credit-card"></i>
+                            Payment Methods
+                        </button>
+                        <button class="profile-nav-item" data-tab="security">
+                            <i class="fas fa-shield-alt"></i>
+                            Security
+                        </button>
+                        <button class="profile-nav-item" data-tab="notifications">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </button>
+                    </nav>
+                </div>
+                
+                <div class="profile-content">
+                    <!-- Personal Info Tab -->
+                    <div class="profile-tab active" id="personal">
+                        <h3>Personal Information</h3>
+                        <form class="profile-form">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" value="mohamed" id="firstName">
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" value="Rilwan" id="lastName">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="rilwanmohamed@email.com" id="email">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" value="+94(76)5438497" id="phone">
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" value="2004-04-30" id="dateOfBirth">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Addresses Tab -->
+                    <div class="profile-tab" id="addresses">
+                        <div class="tab-header">
+                            <h3>Shipping Addresses</h3>
+                            <button class="btn btn-primary" id="addAddressBtn">Add New Address</button>
+                        </div>
+                        <div class="addresses-list" id="addressesList"></div>
+                    </div>
+                    
+                    <!-- Payment Methods Tab -->
+                    <div class="profile-tab" id="payment">
+                        <div class="tab-header">
+                            <h3>Payment Methods</h3>
+                            <button class="btn btn-primary" id="addPaymentBtn">Add Payment Method</button>
+                        </div>
+                        <div class="payment-methods" id="paymentMethods"></div>
+                    </div>
+                    
+                    <!-- Security Tab -->
+                    <div class="profile-tab" id="security">
+                        <h3>Security Settings</h3>
+                        <form class="profile-form">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" placeholder="Confirm new password">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Password</button>
+                        </form>
+                        
+                        <div class="security-options">
+                            <h4>Two-Factor Authentication</h4>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h5>SMS Authentication</h5>
+                                    <p>Receive codes via SMS</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications Tab -->
+                    <div class="profile-tab" id="notifications">
+                        <h3>Notification Preferences</h3>
+                        <div class="notification-settings">
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h5>Order Updates</h5>
+                                    <p>Get notified about your order status</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h5>New Products</h5>
+                                    <p>Notifications about new gem arrivals</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h5>Price Alerts</h5>
+                                    <p>Get alerts when prices drop</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="section">
+            <div class="orders-container">
+                <h2 class="section-title">Order History & Tracking</h2>
+                <div class="orders-filters">
+                    <button class="filter-btn active" data-status="all">All Orders</button>
+                    <button class="filter-btn" data-status="pending">Pending</button>
+                    <button class="filter-btn" data-status="shipped">Shipped</button>
+                    <button class="filter-btn" data-status="delivered">Delivered</button>
+                    <button class="filter-btn" data-status="cancelled">Cancelled</button>
+                </div>
+                <div class="orders-list" id="ordersList"></div>
+            </div>
+        </section>
+
+        <!-- Seller Dashboard -->
+        <section id="seller" class="section">
+            <div class="seller-dashboard">
+                <div class="dashboard-header">
+                    <h2>Seller Dashboard</h2>
+                    <button class="btn btn-primary" id="addProductBtn">Add New Product</button>
+                </div>
+                
+                <!-- Analytics Cards -->
+                <div class="analytics-cards">
+                    <div class="analytics-card">
+                        <div class="card-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>$24,567</h3>
+                            <p>Total Revenue</p>
+                            <span class="trend positive">+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="card-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>147</h3>
+                            <p>Total Orders</p>
+                            <span class="trend positive">+8.3%</span>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="card-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>23</h3>
+                            <p>Active Products</p>
+                            <span class="trend neutral">0%</span>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>4.9</h3>
+                            <p>Average Rating</p>
+                            <span class="trend positive">+0.2</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Tabs -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="products">Products</button>
+                    <button class="tab-btn" data-tab="inventory">Inventory</button>
+                    <button class="tab-btn" data-tab="seller-orders">Orders</button>
+                    <button class="tab-btn" data-tab="analytics">Analytics</button>
+                    <button class="tab-btn" data-tab="messages">Messages</button>
+                    <button class="tab-btn" data-tab="payouts">Payouts</button>
+                </div>
+                
+                <!-- Products Tab -->
+                <div class="dashboard-content">
+                    <div class="tab-content active" id="products">
+                        <div class="products-table-container">
+                            <table class="products-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sellerProductsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Inventory Tab -->
+                    <div class="tab-content" id="inventory">
+                        <div class="inventory-alerts">
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>5 products are low in stock</span>
+                            </div>
+                        </div>
+                        <div class="inventory-table-container">
+                            <table class="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Current Stock</th>
+                                        <th>Reserved</th>
+                                        <th>Available</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Seller Orders Tab -->
+                    <div class="tab-content" id="seller-orders">
+                        <div class="orders-stats">
+                            <div class="stat-card">
+                                <h4>12</h4>
+                                <p>Pending Orders</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>8</h4>
+                                <p>Processing</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>25</h4>
+                                <p>Shipped</p>
+                            </div>
+                        </div>
+                        <div class="seller-orders-list" id="sellerOrdersList"></div>
+                    </div>
+                    
+                    <!-- Analytics Tab -->
+                    <div class="tab-content" id="analytics">
+                        <div class="analytics-grid">
+                            <div class="chart-container">
+                                <h4>Sales Overview</h4>
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h4>Top Products</h4>
+                                <div class="top-products" id="topProducts"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages Tab -->
+                    <div class="tab-content" id="messages">
+                        <div class="messages-container">
+                            <div class="messages-sidebar">
+                                <div class="conversations-list" id="conversationsList"></div>
+                            </div>
+                            <div class="messages-main">
+                                <div class="chat-area" id="chatArea">
+                                    <div class="no-chat-selected">
+                                        <i class="fas fa-comments"></i>
+                                        <p>Select a conversation to start messaging</p>
+                                    </div>
+                                </div>
+                                <div class="message-input" style="display: none;">
+                                    <input type="text" placeholder="Type your message..." id="messageInput">
+                                    <button class="send-btn" id="sendMessageBtn">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payouts Tab -->
+                    <div class="tab-content" id="payouts">
+                        <div class="payout-summary">
+                            <div class="payout-card">
+                                <h4>Available Balance</h4>
+                                <span class="amount">$3,245.67</span>
+                                <button class="btn btn-primary">Request Payout</button>
+                            </div>
+                            <div class="payout-card">
+                                <h4>Pending Payouts</h4>
+                                <span class="amount">$1,200.00</span>
+                                <p class="payout-date">Expected: Dec 15, 2024</p>
+                            </div>
+                        </div>
+                        <div class="payout-history">
+                            <h4>Payout History</h4>
+                            <div class="payout-list" id="payoutHistory"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="section">
+            <div class="admin-dashboard">
+                <h2 class="section-title">Admin Dashboard</h2>
+                
+                <!-- Admin Stats -->
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3>1,247</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-gem"></i>
+                        <div class="stat-info">
+                            <h3>567</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="stat-info">
+                            <h3>2,345</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div class="stat-info">
+                            <h3>$125,670</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" data-tab="users">Users</button>
+                    <button class="admin-tab-btn" data-tab="admin-products">Products</button>
+                    <button class="admin-tab-btn" data-tab="admin-orders">Orders</button>
+                    <button class="admin-tab-btn" data-tab="commissions">Commissions</button>
+                    <button class="admin-tab-btn" data-tab="reports">Reports</button>
+                </div>
+                
+                <div class="admin-content">
+                    <!-- Users Management -->
+                    <div class="admin-tab-content active" id="users">
+                        <div class="users-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Management -->
+                    <div class="admin-tab-content" id="admin-products">
+                        <div class="products-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Seller</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminProductsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Orders Management -->
+                    <div class="admin-tab-content" id="admin-orders">
+                        <div class="orders-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Seller</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminOrdersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Commissions -->
+                    <div class="admin-tab-content" id="commissions">
+                        <div class="commission-summary">
+                            <div class="commission-card">
+                                <h4>Total Commission Earned</h4>
+                                <span class="amount">$15,234.50</span>
+                            </div>
+                            <div class="commission-card">
+                                <h4>This Month</h4>
+                                <span class="amount">$2,456.70</span>
+                            </div>
+                        </div>
+                        <div class="commission-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Seller</th>
+                                        <th>Sale Amount</th>
+                                        <th>Commission Rate</th>
+                                        <th>Commission</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="commissionTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Reports -->
+                    <div class="admin-tab-content" id="reports">
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <h4>Sales Report</h4>
+                                <canvas id="salesReportChart"></canvas>
+                            </div>
+                            <div class="report-card">
+                                <h4>User Growth</h4>
+                                <canvas id="userGrowthChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" id="closeCartBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total: <strong id="cartTotal">$0.00</strong></span>
+            </div>
+            <button class="btn btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Product Details Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeProductModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="product-details" id="productDetailsContent"></div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeAddProductModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+            </div>
+            <form class="add-product-form" id="addProductForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="ruby">Ruby</option>
+                            <option value="sapphire">Sapphire</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" name="price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" name="stock" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Product Images</label>
+                    <input type="file" name="images" multiple accept="image/*">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAddProduct">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content large">
+            <button class="modal-close" id="closeCheckoutModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="checkout-container">
+                <div class="checkout-steps">
+                    <div class="step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-title">Shipping</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-title">Payment</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-title">Review</span>
+                    </div>
+                </div>
+                
+                <div class="checkout-content">
+                    <!-- Step 1: Shipping -->
+                    <div class="checkout-step active" id="checkoutStep1">
+                        <h3>Shipping Information</h3>
+                        <form class="checkout-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" name="lastName" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Address Line 1</label>
+                                <input type="text" name="address1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Address Line 2 (Optional)</label>
+                                <input type="text" name="address2">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>State</label>
+                                    <input type="text" name="state" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>ZIP Code</label>
+                                    <input type="text" name="zipCode" required>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="checkout-actions">
+                            <button class="btn btn-primary" onclick="nextCheckoutStep(2)">Continue to Payment</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Payment -->
+                    <div class="checkout-step" id="checkoutStep2">
+                        <h3>Payment Information</h3>
+                        <div class="payment-methods">
+                            <div class="payment-option active">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <label>Credit/Debit Card</label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" name="paymentMethod" value="paypal">
+                                <label>PayPal</label>
+                            </div>
+                        </div>
+                        <form class="checkout-form" id="paymentForm">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" name="expiry" placeholder="MM/YY" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" name="cvv" placeholder="123" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" name="cardholderName" required>
+                            </div>
+                        </form>
+                        <div class="checkout-actions">
+                            <button class="btn btn-secondary" onclick="prevCheckoutStep(1)">Back</button>
+                            <button class="btn btn-primary" onclick="nextCheckoutStep(3)">Review Order</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Review -->
+                    <div class="checkout-step" id="checkoutStep3">
+                        <h3>Order Review</h3>
+                        <div class="order-summary">
+                            <div class="summary-section">
+                                <h4>Items</h4>
+                                <div class="checkout-items" id="checkoutItems"></div>
+                            </div>
+                            <div class="summary-section">
+                                <h4>Shipping Address</h4>
+                                <div class="address-preview" id="shippingPreview"></div>
+                            </div>
+                            <div class="summary-section">
+                                <h4>Payment Method</h4>
+                                <div class="payment-preview" id="paymentPreview"></div>
+                            </div>
+                            <div class="order-totals">
+                                <div class="total-line">
+                                    <span>Subtotal:</span>
+                                    <span id="orderSubtotal">$0.00</span>
+                                </div>
+                                <div class="total-line">
+                                    <span>Shipping:</span>
+                                    <span id="orderShipping">$15.00</span>
+                                </div>
+                                <div class="total-line">
+                                    <span>Tax:</span>
+                                    <span id="orderTax">$0.00</span>
+                                </div>
+                                <div class="total-line final">
+                                    <span>Total:</span>
+                                    <span id="orderTotal">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="checkout-actions">
+                            <button class="btn btn-secondary" onclick="prevCheckoutStep(2)">Back</button>
+                            <button class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing your request...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
